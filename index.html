@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Our Space 💖</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- OVERLAY DE CONTRASEÑA -->
+
+        <!-- LOBBY PRINCIPAL -->
+        <main id="main-container" class="main-container visible">
+            <div class="lobby-header">
+                <div class="catalog-title">
+                    <h2>Lobby Principal 🏰</h2>
+                    <p>Selecciona una etapa para comenzar</p>
+                </div>
+
+                <!-- CONTADOR DE TIEMPO -->
+                <div id="time-counter" class="time-counter">Calculando tiempo...</div>
+            </div>
+
+            <div class="catalog-grid">
+                <!-- 1 AÑO (NUEVO PROYECTO) -->
+                <a
+                    href="./1year/index.html"
+                    class="catalog-card primary-card nav-link"
+                    onclick="trackEvent('Hizo clic en: Especial 1er Año 👑')"
+                >
+                    <div class="card-badge">¡Nuevo! 🎉</div>
+                    <div class="card-icon">👑</div>
+                    <h3>1 Year</h3>
+                    <p>Especial 1er Año</p>
+                </a>
+
+                <!-- 11 MESES -->
+                <a
+                    href="./11m/index.html"
+                    class="catalog-card nav-link"
+                    onclick="trackEvent('Hizo clic en: Edición 11 Meses 💗')"
+                >
+                    <div class="card-icon">💗</div>
+                    <h3>11 Meses</h3>
+                    <p>Edición 11 Meses</p>
+                </a>
+            </div>
+        </main>
+
+        <script src="scripts.js"></script>
+
+        <script src="Logger.js"></script>
+    </body>
+</html>

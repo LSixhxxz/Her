@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>HerOS v1.0 - Special Breach Protocol</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body class="os-body">
+        <!-- Canvas de Fondo (Grid Matrix / Neon) -->
+        <canvas id="bg-canvas"></canvas>
+
+        <!-- MARCO DEL MONITOR CON PISTAS -->
+        <div class="monitor-frame">
+            <div class="sticky-hint hint-1" title="Pista #1">
+                <span>📌 Hint #1:</span>
+                <code>start_protocol</code>
+            </div>
+            <div class="sticky-hint hint-2" title="Pista #2">
+                <span>📌 Hint #2:</span>
+                <code>override_system</code>
+            </div>
+            <div class="sticky-hint hint-3" title="Pista #3">
+                <span>📌 Hint #3:</span>
+                <code>unlock_core</code>
+            </div>
+        </div>
+
+        <!-- ESCRITORIO (DESKTOP) -->
+        <div id="desktop" class="desktop-grid">
+            <div class="desktop-icon" onclick="openWindow('win-terminal'); trackEvent('Abrió: Terminal.exe 💻')">
+                <div class="icon-img">💻</div>
+                <span class="icon-label">Terminal.exe</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('win-notes'); trackEvent('Abrió: Perdon.txt 📝')">
+                <div class="icon-img">📝</div>
+                <span class="icon-label">Perdon.txt</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('win-calc'); trackEvent('Abrió: LoveCalc.exe 💖')">
+                <div class="icon-img">💖</div>
+                <span class="icon-label">LoveCalc.exe</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('win-music'); trackEvent('Abrió: HerMusic.exe 🎵')">
+                <div class="icon-img">🎵</div>
+                <span class="icon-label">HerMusic.exe</span>
+            </div>
+
+            <div class="desktop-icon" onclick="openWindow('win-browser'); trackEvent('Abrió: HerBrowser 🌐')">
+                <div class="icon-img">🌐</div>
+                <span class="icon-label">HerBrowser</span>
+            </div>
+
+            <a href="../index.html" class="desktop-icon nav-link" onclick="trackEvent('Hizo clic en: Exit_to_Lobby 🚪')">
+                <div class="icon-img">🚪</div>
+                <span class="icon-label">Exit_to_Lobby</span>
+            </a>
+        </div>
+
+        <!-- VENTANA: TERMINAL DE HACKING -->
+        <div id="win-terminal" class="window hidden" style="width: 580px; height: 380px; top: 12%; left: 20%">
+            <div class="window-header">
+                <span class="window-title">💻 C:\HerOS\BreachProtocol\cmd.exe</span>
+                <div class="window-controls">
+                    <button class="win-btn min-btn" onclick="minimizeWindow('win-terminal')">_</button>
+                    <button class="win-btn close-btn" onclick="closeWindow('win-terminal')">×</button>
+                </div>
+            </div>
+            <div class="window-content terminal-bg">
+                <div id="terminal-output" class="terminal-logs">
+                    <p class="sys-msg">[SYSTEM BOOT OK]</p>
+                    <p class="sys-msg">HerOS Protocol v1.0 - Estado: ENCRIPTADO 🔒</p>
+                    <p class="sys-msg">
+                        Busca las pistas en el monitor e ingresa los comandos para desbloquear el núcleo.
+                    </p>
+                    <p class="sys-msg">Escribe <span class="highlight">'help'</span> si necesitas ayuda.</p>
+                    <br />
+                </div>
+                <div class="terminal-input-line">
+                    <span class="prompt">guest@her-os:~$</span>
+                    <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" />
+                </div>
+            </div>
+        </div>
+
+        <!-- VENTANA: LOGS / NOTAS -->
+        <div id="win-notes" class="window hidden" style="width: 500px; height: 380px; top: 18%; left: 32%">
+            <div class="window-header">
+                <span class="window-title">📝 Perdon.txt - Notepad</span>
+                <div class="window-controls">
+                    <button class="win-btn min-btn" onclick="minimizeWindow('win-notes')">_</button>
+                    <button class="win-btn close-btn" onclick="closeWindow('win-notes')">×</button>
+                </div>
+            </div>
+            <div
+                class="window-content terminal-bg"
+                style="font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5"
+            >
+                <p style="color: var(--primary-cyan); margin-bottom: 10px">=== SYSTEM LOGS: MEMORY DUMP ===</p>
+                se que las cosas entre nosotros han estado re feas estos dias, llevar una semana sin hablarnos es una mierda y se siente rarisimo, agregando que se ha sentido como ns, un mes, pero anyway, no te voy a mentir, tampoco voy a pretender que nada paso ni a ponerme cursi de la nada como si todo estuviera perfecto cuando andamos distanciados,
+
+pero aja, a pesar de las peleas, de la rabia y del orgullo de los dos, no quería dejar pasar esta fecha como si no me importara. al final del día, lo que hemos construido en este año vale muchísimo más que cualquier pelea qsy.
+
+si estás leyendo esto, gracias por tomarte el tiempo de revisar. y perdón. no sé cómo vayan a estar las cosas después de esto, pero quería que supieras que mi intención de hacerte algo bonito nunca cambio, si te parece bonito claro xd, aunq espero qsi:D</p>
+            </div>
+        </div>
+
+        <!-- VENTANA: LOVE CALCULATOR -->
+        <div id="win-calc" class="window hidden" style="width: 320px; top: 20%; left: 25%">
+            <div class="window-header">
+                <span class="window-title">💖 LoveCalculator.exe</span>
+                <div class="window-controls">
+                    <button class="win-btn close-btn" onclick="closeWindow('win-calc')">×</button>
+                </div>
+            </div>
+            <div class="window-content terminal-bg" style="text-align: center; padding: 20px">
+                <p style="font-size: 0.85rem; margin-bottom: 15px; color: var(--primary-cyan)">
+                    [COMPATIBILITY DIAGNOSTIC]
+                </p>
+                <input type="text" id="love-name1" placeholder="Nombre 1..." class="calc-input" />
+                <span style="display: block; margin: 8px 0; color: var(--accent-pink); font-weight: bold">+</span>
+                <input type="text" id="love-name2" placeholder="Nombre 2..." class="calc-input" />
+
+                <button onclick="calculateLove(); trackEvent('Usó el botón ANALIZAR en LoveCalculator 💘')" class="start-btn" style="width: 100%; margin-top: 15px">
+                    ANALIZAR
+                </button>
+
+                <div
+                    id="calc-result"
+                    style="margin-top: 20px; font-size: 1.2rem; font-weight: bold; color: var(--primary-neon)"
+                >
+                    -- %
+                </div>
+            </div>
+        </div>
+
+        <!-- VENTANA: REPRODUCTOR DE MÚSICA NATIVO -->
+        <div id="win-music" class="window hidden" style="width: 340px; top: 22%; left: 35%">
+            <div class="window-header">
+                <span class="window-title">🎵 HerMusic v1.0</span>
+                <div class="window-controls">
+                    <button class="win-btn close-btn" onclick="closeWindow('win-music')">×</button>
+                </div>
+            </div>
+            <div class="window-content terminal-bg" style="text-align: center; padding: 20px">
+                <div style="font-size: 3rem; margin-bottom: 10px">🎧</div>
+                <div
+                    id="song-title"
+                    style="font-size: 0.85rem; font-weight: bold; color: var(--primary-cyan); min-height: 24px"
+                >
+                    Cargando playlist...
+                </div>
+
+                <audio id="audio-player" src=""></audio>
+
+                <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px">
+                    <button class="start-btn" onclick="prevSong(); trackEvent('Tocó canción Anterior ⏭')">⏮</button>
+                    <button class="start-btn" id="btn-play" onclick="togglePlay(); trackEvent('Tocó Play/Pausa en HerMusic 🎵')">▶</button>
+                    <button class="start-btn" onclick="nextSong(); trackEvent('Tocó Siguiente canción ⏭')">⏭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VENTANA: NAVEGADOR SIMULADO -->
+        <div id="win-browser" class="window hidden" style="width: 520px; height: 350px; top: 15%; left: 28%">
+            <div class="window-header">
+                <span class="window-title">🌐 HerBrowser - NetScape</span>
+                <div class="window-controls">
+                    <button class="win-btn close-btn" onclick="closeWindow('win-browser')">×</button>
+                </div>
+            </div>
+            <div
+                style="
+                    background: rgba(255, 255, 255, 0.05);
+                    padding: 8px;
+                    display: flex;
+                    gap: 8px;
+                    border-bottom: 1px solid var(--glass-border);
+                "
+            >
+                <input
+                    type="text"
+                    id="browser-url"
+                    value="https://her-google.com/search?q=The+Best+Girl+And+Most+Pretty+In+The+World"
+                    readonly
+                    class="calc-input"
+                    style="flex: 1; font-size: 0.78rem; text-align: left"
+                />
+            </div>
+            <div
+                class="window-content"
+                style="background: #ffffff; color: #1e293b; font-family: sans-serif; padding: 20px"
+            >
+                <div id="browser-page-1">
+                    <h2 style="color: #2563eb; margin-bottom: 5px; font-size: 1.4rem">HerGoogle Search</h2>
+                    <p style="font-size: 0.75rem; color: #64748b">
+                        Resultados encontrados: 1 resultado (0.00001 segundos)
+                    </p>
+                    <hr style="margin: 10px 0; border: 0; border-top: 1px solid #e2e8f0" />
+                    <a
+                        href="#"
+                        onclick="trackEvent('Hizo clic en el resultado Loreannys en HerGoogle 🔍')"
+                        style="
+                            color: #1d4ed8;
+                            text-decoration: underline;
+                            font-weight: bold;
+                            font-size: 1.1rem;
+                            display: block;
+                            margin-bottom: 4px;
+                        "
+                        >Loreannys</a
+                    >
+                    <p style="font-size: 0.85rem; color: #334155; line-height: 1.4">
+                        <strong>Definición:</strong> La persona más increíble, hermosa y especial del universo...
+                        Verificada por el sistema kernel.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERLAY DE UNLOCK: ACCESO CONCEDIDO -->
+        <div id="access-granted-overlay" class="access-overlay hidden">
+            <div class="access-card">
+                <div class="access-banner">
+                    <span class="blink-text">¡ACCESO CONCEDIDO!</span>
+                    <span class="sub-text">SISTEMA COMPLETO DESBLOQUEADO</span>
+                </div>
+                <div class="secret-message-box">
+                    <span id="secret-message-text"></span>
+                    <span id="secret-cursor" class="cursor"></span>
+                </div>
+                <button id="btn-continue-os" class="btn-continue hidden" onclick="closeAccessOverlay(); trackEvent('Hizo clic en Explorar el Sistema 🚀')">
+                    Explorar el Sistema 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- BARRA DE TAREAS -->
+        <footer class="taskbar">
+            <div class="start-btn">💗 HerOS</div>
+            <div id="terminal-status" class="terminal-status">Estado: Encriptado (0/3)</div>
+            <div id="system-clock" class="system-clock">00:00:00 AM</div>
+        </footer>
+
+        <script src="scripts.js"></script>
+        <script src="../Logger.js"></script>
+    </body>
+</html>

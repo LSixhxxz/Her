@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>💗- Our Space</title>
+        <style>
+            /* --- TEMAS CSS --- */
+            :root[data-theme="ocean"] {
+                --primary: #38bdf8;
+                --primary-dark: #0284c7;
+                --bg-gradient: linear-gradient(-45deg, #0f172a, #1e293b, #0a192f, #1e3a8a);
+                --glass-bg: rgba(15, 23, 42, 0.75);
+                --glass-border: rgba(56, 189, 248, 0.35);
+                --text-main: #e0f2fe;
+                --glow-color: rgba(56, 189, 248, 0.5);
+                --particle-color: 56, 189, 248;
+            }
+
+            :root[data-theme="forest"] {
+                --primary: #34d399;
+                --primary-dark: #059669;
+                --bg-gradient: linear-gradient(-45deg, #064e3b, #022c22, #0f382c, #14532d);
+                --glass-bg: rgba(6, 78, 59, 0.75);
+                --glass-border: rgba(52, 211, 153, 0.35);
+                --text-main: #ecfdf5;
+                --glow-color: rgba(52, 211, 153, 0.5);
+                --particle-color: 251, 191, 36;
+            }
+
+            :root[data-theme="violet"] {
+                --primary: #c084fc;
+                --primary-dark: #9333ea;
+                --bg-gradient: linear-gradient(-45deg, #2e1065, #3b0764, #1e1b4b, #581c87);
+                --glass-bg: rgba(46, 16, 101, 0.75);
+                --glass-border: rgba(192, 132, 252, 0.35);
+                --text-main: #fae8ff;
+                --glow-color: rgba(192, 132, 252, 0.5);
+                --particle-color: 192, 132, 252;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family:
+                    "Segoe UI",
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                background: var(--bg-gradient);
+                background-size: 400% 400%;
+                animation: gradientBG 18s ease infinite;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                color: var(--text-main);
+                position: relative;
+                transition: background 0.8s ease;
+            }
+
+            @keyframes gradientBG {
+                0% {
+                    background-position: 0% 50%;
+                }
+                50% {
+                    background-position: 100% 50%;
+                }
+                100% {
+                    background-position: 0% 50%;
+                }
+            }
+
+            #canvas-particles {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            /* --- BOTÓN SETTINGS --- */
+            .settings-btn {
+                position: fixed;
+                top: 25px;
+                right: 25px;
+                z-index: 100;
+                background: var(--glass-bg);
+                border: 1.5px solid var(--glass-border);
+                color: var(--primary);
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                font-size: 1.4rem;
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .settings-btn:hover {
+                transform: rotate(90deg) scale(1.1);
+                box-shadow: 0 0 20px var(--primary);
+            }
+
+            /* Overlay de bienvenida */
+            .blur-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.88);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                z-index: 1000;
+                transition:
+                    opacity 1.2s ease,
+                    visibility 1.2s ease;
+            }
+
+            .blur-overlay.hidden {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+            .btn-abrir {
+                padding: 22px 55px;
+                font-size: 2rem;
+                font-weight: 800;
+                color: #ffffff;
+                background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+                border: none;
+                border-radius: 60px;
+                cursor: pointer;
+                box-shadow: 0 0 35px var(--glow-color);
+                transition:
+                    transform 0.3s ease,
+                    box-shadow 0.3s ease;
+                animation: pulse-glow 2.5s infinite ease-in-out;
+                letter-spacing: 1px;
+            }
+
+            .btn-abrir:hover {
+                transform: scale(1.08);
+                box-shadow: 0 0 50px var(--primary);
+            }
+
+            @keyframes pulse-glow {
+                0%,
+                100% {
+                    transform: scale(1);
+                    box-shadow: 0 0 25px var(--glow-color);
+                }
+                50% {
+                    transform: scale(1.04);
+                    box-shadow: 0 0 45px var(--glow-color);
+                }
+            }
+
+            /* Layout principal */
+            .main-container {
+                width: 95%;
+                max-width: 950px;
+                padding: 20px 10px;
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+                transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+                position: relative;
+                z-index: 10;
+            }
+
+            .main-container.visible {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            .carousel-wrapper {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .nav-btn {
+                background: var(--glass-bg);
+                border: 1.5px solid var(--glass-border);
+                color: var(--primary);
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                font-size: 1.5rem;
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                transition: all 0.3s ease;
+                z-index: 10;
+                flex-shrink: 0;
+            }
+
+            .nav-btn:hover {
+                background: var(--primary);
+                color: #0f172a;
+                transform: scale(1.15);
+                box-shadow: 0 0 20px var(--primary);
+            }
+
+            .cards-slider {
+                display: flex;
+                gap: 25px;
+                overflow-x: auto;
+                scroll-behavior: smooth;
+                padding: 25px 15px;
+                width: 100%;
+                scrollbar-width: thin;
+                scrollbar-color: var(--primary) transparent;
+                perspective: 1000px;
+            }
+
+            .cards-slider::-webkit-scrollbar {
+                height: 6px;
+            }
+            .cards-slider::-webkit-scrollbar-thumb {
+                background: var(--primary);
+                border-radius: 10px;
+            }
+
+            /* Tarjetas 3D */
+            .card {
+                flex: 0 0 calc(50% - 13px);
+                aspect-ratio: 1;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1.5px solid var(--glass-border);
+                border-radius: 30px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 2.2rem;
+                font-weight: 800;
+                color: var(--primary);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+                transition:
+                    transform 0.1s linear,
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+                position: relative;
+                user-select: none;
+                cursor: pointer;
+                transform-style: preserve-3d;
+            }
+
+            .card:hover {
+                border-color: var(--primary);
+                box-shadow: 0 25px 50px var(--glow-color);
+            }
+
+            .tw-container {
+                transform: translateZ(30px);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .cursor {
+                display: inline-block;
+                width: 3px;
+                height: 1.1em;
+                background-color: var(--primary);
+                margin-left: 4px;
+                border-radius: 2px;
+                animation: blink 0.8s infinite;
+            }
+
+            .cursor.hidden {
+                display: none;
+            }
+
+            @keyframes blink {
+                0%,
+                100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0;
+                }
+            }
+
+            /* --- REPRODUCTOR NATIVO FLOTANTE --- */
+            .music-player-widget {
+                position: fixed;
+                bottom: 25px;
+                left: 25px;
+                z-index: 100;
+                background: var(--glass-bg);
+                border: 1.5px solid var(--glass-border);
+                border-radius: 25px;
+                padding: 12px 18px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+                transition: all 0.3s ease;
+                max-width: 340px;
+            }
+
+            .track-cover {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: var(--primary-dark);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 1.2rem;
+                color: #fff;
+                flex-shrink: 0;
+                box-shadow: 0 0 12px var(--glow-color);
+                animation: spin 10s linear infinite;
+                animation-play-state: paused;
+            }
+
+            .music-player-widget.playing .track-cover {
+                animation-play-state: running;
+            }
+
+            @keyframes spin {
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .track-info {
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                cursor: pointer;
+            }
+
+            .track-title {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: var(--text-main);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .track-artist {
+                font-size: 0.78rem;
+                color: var(--primary);
+                opacity: 0.9;
+            }
+
+            .player-controls {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .player-btn {
+                background: none;
+                border: none;
+                color: var(--text-main);
+                font-size: 1.1rem;
+                cursor: pointer;
+                transition:
+                    transform 0.2s ease,
+                    color 0.2s ease;
+            }
+
+            .player-btn:hover {
+                color: var(--primary);
+                transform: scale(1.15);
+            }
+
+            /* Dropdown de la Playlist */
+            .playlist-menu {
+                position: absolute;
+                bottom: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--glass-bg);
+                border: 1.5px solid var(--glass-border);
+                border-radius: 20px;
+                padding: 10px;
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(10px);
+                transition: all 0.3s ease;
+                max-height: 220px;
+                overflow-y: auto;
+            }
+
+            .playlist-menu.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .playlist-item {
+                padding: 8px 12px;
+                border-radius: 12px;
+                font-size: 0.85rem;
+                cursor: pointer;
+                transition: background 0.2s ease;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .playlist-item:hover {
+                background: rgba(255, 255, 255, 0.12);
+            }
+
+            .playlist-item.active {
+                background: rgba(255, 255, 255, 0.2);
+                color: var(--primary);
+                font-weight: 700;
+            }
+
+            /* Modales */
+            .modal-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.82);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.5s ease;
+                padding: 20px;
+            }
+
+            .modal-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .modal-content {
+                background: var(--glass-bg);
+                border: 2px solid var(--glass-border);
+                border-radius: 35px;
+                padding: 40px 35px;
+                max-width: 680px;
+                width: 100%;
+                max-height: 82vh;
+                overflow-y: auto;
+                box-shadow: 0 25px 60px var(--glow-color);
+                position: relative;
+                transform: scale(0.85);
+                transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .modal-overlay.active .modal-content {
+                transform: scale(1);
+            }
+
+            .letter-header {
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: var(--primary);
+                margin-bottom: 20px;
+                border-bottom: 2px dashed var(--glass-border);
+                padding-bottom: 12px;
+            }
+
+            .letter-text {
+                font-size: 1.15rem;
+                line-height: 1.8;
+                color: var(--text-main);
+                white-space: pre-wrap;
+            }
+
+            .note-entry-header {
+                color: var(--primary);
+                font-weight: 800;
+                font-size: 1.3rem;
+                margin-top: 22px;
+                margin-bottom: 6px;
+                display: block;
+                border-left: 3px solid var(--primary);
+                padding-left: 10px;
+            }
+
+            .btn-close {
+                position: absolute;
+                top: 20px;
+                right: 25px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid var(--glass-border);
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                font-size: 1.4rem;
+                color: var(--primary);
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transition: all 0.2s ease;
+            }
+
+            .btn-close:hover {
+                background: var(--primary);
+                color: #0f172a;
+            }
+
+            /* --- CONFIGURACIÓN TEMAS MENU --- */
+            .theme-selector {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .theme-btn {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+                border-radius: 20px;
+                border: 1.5px solid var(--glass-border);
+                background: rgba(255, 255, 255, 0.05);
+                color: var(--text-main);
+                font-size: 1.1rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .theme-btn:hover {
+                background: rgba(255, 255, 255, 0.15);
+                transform: translateX(5px);
+            }
+
+            .theme-btn.active {
+                border-color: var(--primary);
+                background: rgba(255, 255, 255, 0.2);
+                box-shadow: 0 0 15px var(--glow-color);
+            }
+
+            .theme-preview {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+            }
+
+            /* --- ANIMACIÓN CORAZONES AL TOCAR --- */
+            .click-heart {
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                font-size: 1.8rem;
+                animation: floatHeart 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+                user-select: none;
+            }
+
+            @keyframes floatHeart {
+                0% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+                }
+                50% {
+                    opacity: 0.9;
+                    transform: translate(calc(-50% + var(--vx)), calc(-50% - 60px)) scale(1.3) rotate(var(--rot));
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(calc(-50% + var(--vx)), calc(-50% - 120px)) scale(0.8) rotate(var(--rot));
+                }
+            }
+
+            @media (max-width: 680px) {
+                .card {
+                    flex: 0 0 calc(85% - 10px);
+                }
+                .btn-abrir {
+                    padding: 18px 45px;
+                    font-size: 1.8rem;
+                }
+                .music-player-widget {
+                    bottom: 15px;
+                    left: 15px;
+                    right: 15px;
+                    max-width: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="canvas-particles"></canvas>
+
+        <!-- Botón Ajustes -->
+        <button id="btn-settings" class="settings-btn" title="Ajustes">⚙️</button>
+
+        <!-- Audio Element -->
+        <audio id="bg-music"></audio>
+
+        <!-- Widget Reproductor Flotante -->
+        <div id="music-widget" class="music-player-widget">
+            <!-- Playlist Menu -->
+            <div id="playlist-menu" class="playlist-menu"></div>
+
+            <div class="track-cover" id="toggle-playlist-btn" title="Ver Lista">🎵</div>
+            <div class="track-info" id="track-info-btn">
+                <span id="track-title" class="track-title">Cargando...</span>
+                <span id="track-artist" class="track-artist">...</span>
+            </div>
+            <div class="player-controls">
+                <button id="btn-prev" class="player-btn" title="Anterior">⏮</button>
+                <button id="btn-play" class="player-btn" title="Play/Pausa">▶</button>
+                <button id="btn-next" class="player-btn" title="Siguiente">⏭</button>
+            </div>
+        </div>
+
+        <!-- Overlay de Apertura -->
+        <div id="blur-overlay" class="blur-overlay">
+            <button id="btn-abrir" class="btn-abrir">Abrir💗</button>
+        </div>
+
+        <!-- Contenido Principal -->
+        <main id="main-container" class="main-container">
+            <div class="carousel-wrapper">
+                <button id="btn-left" class="nav-btn">&#10094;</button>
+
+                <div id="cards-slider" class="cards-slider">
+                    <!-- Tarjeta 1 -->
+                    <div id="card-11" class="card">
+                        <div class="tw-container">
+                            <span class="tw-text" data-text="💗"></span><span class="cursor"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div id="card-historia" class="card">
+                        <div class="tw-container">
+                            <span class="tw-text" data-text="Notas📝"></span><span class="cursor"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-right" class="nav-btn">&#10095;</button>
+            </div>
+        </main>
+
+        <!-- Modal 1: Carta -->
+        <div id="modal-carta" class="modal-overlay">
+            <div class="modal-content">
+                <button class="btn-close" onclick="closeModal('modal-carta')">&times;</button>
+                <div class="letter-header">11 MESESITOSSSS JUNTOSSSSSS💗</div>
+                <div class="letter-container">
+                    <span id="letter-content" class="letter-text"></span><span id="letter-cursor" class="cursor"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: Bitácora -->
+        <div id="modal-historia" class="modal-overlay">
+            <div class="modal-content">
+                <button class="btn-close" onclick="closeModal('modal-historia')">&times;</button>
+                <div class="letter-header">Detrás del Detalle💗</div>
+                <div class="letter-container">
+                    <span id="history-content" class="letter-text"></span
+                    ><span id="history-cursor" class="cursor"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 3: Ajustes -->
+        <div id="modal-settings" class="modal-overlay">
+            <div class="modal-content" style="max-width: 450px">
+                <button class="btn-close" onclick="closeModal('modal-settings')">&times;</button>
+                <div class="letter-header">Ajustes & Temas 🎨</div>
+                <p style="margin-bottom: 15px; opacity: 0.8">Selecciona la vibra del espacio:</p>
+                <div class="theme-selector">
+                    <button class="theme-btn" onclick="setTheme('ocean')">
+                        <span>🌊 Océano</span>
+                        <div class="theme-preview" style="background: #38bdf8; box-shadow: 0 0 10px #38bdf8"></div>
+                    </button>
+                    <button class="theme-btn" onclick="setTheme('forest')">
+                        <span>🌲 Bosque</span>
+                        <div class="theme-preview" style="background: #34d399; box-shadow: 0 0 10px #34d399"></div>
+                    </button>
+                    <button class="theme-btn" onclick="setTheme('violet')">
+                        <span>🔮 Noche</span>
+                        <div class="theme-preview" style="background: #c084fc; box-shadow: 0 0 10px #c084fc"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="../Logger.js"></script>
+        <script>
+            // --- PLAYLIST CONFIGURACIÓN ---
+            const playlist = [
+                {
+                    title: "ocean eyes",
+                    artist: "Billie Eilish",
+                    src: "https://dl.dropboxusercontent.com/scl/fi/rs2pxu8nr2gjtf3w9xvfg/Billie-Eilish-ocean-eyes-Official-Music-Video.mp3?rlkey=e3emtcfpb8ks92lk6yvjtslfj&st=eb5dcy3p&raw=1",
+                },
+                {
+                    title: "we fell in love in october",
+                    artist: "girl in red",
+                    src: "https://dl.dropboxusercontent.com/scl/fi/41n2nzwhahr70prm4q91z/girl-in-red-we-fell-in-love-in-october.mp3?rlkey=k1nevdlff1g9w5fj0prfbc0fb&st=sgznwh0z&raw=1",
+                },
+                {
+                    title: "Harvey",
+                    artist: "Her's",
+                    src: "https://dl.dropboxusercontent.com/scl/fi/kdkzqlj0y3t7njyzsiv3v/Her-s-Harvey-Official-Audio.mp3?rlkey=fwszfv86i6816xqebc7qosn99&st=kjqf1fuk&raw=1",
+                },
+                {
+                    title: "Infrunami",
+                    artist: "Steve Lacy",
+                    src: "https://dl.dropboxusercontent.com/scl/fi/3p4rklklwfx5bma4gx0e4/Infrunami.mp3?rlkey=c9et2dll08qrbeyz8qlne89kk&st=nw6gur4r&raw=1",
+                },
+            ];
+
+            let currentTrackIndex = 0;
+            const audio = document.getElementById("bg-music");
+            const playBtn = document.getElementById("btn-play");
+            const widget = document.getElementById("music-widget");
+            const playlistMenu = document.getElementById("playlist-menu");
+
+            function loadTrack(index) {
+                currentTrackIndex = index;
+                const track = playlist[index];
+                audio.src = track.src;
+                document.getElementById("track-title").textContent = track.title;
+                document.getElementById("track-artist").textContent = track.artist;
+                renderPlaylistMenu();
+            }
+
+            function playTrack() {
+                audio
+                    .play()
+                    .then(() => {
+                        playBtn.textContent = "⏸";
+                        widget.classList.add("playing");
+                    })
+                    .catch(e => console.log(e));
+            }
+
+            function pauseTrack() {
+                audio.pause();
+                playBtn.textContent = "▶";
+                widget.classList.remove("playing");
+            }
+
+            function togglePlay() {
+                if (audio.paused) {
+                    playTrack();
+                    if (typeof trackEvent === "function") trackEvent("Reprodujo canción 🎵 (11 Meses)");
+                } else {
+                    pauseTrack();
+                    if (typeof trackEvent === "function") trackEvent("Pausó canción ⏸️ (11 Meses)");
+                }
+            }
+
+            function nextTrack() {
+                currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+                loadTrack(currentTrackIndex);
+                playTrack();
+                if (typeof trackEvent === "function")
+                    trackEvent(`Cambió a canción siguiente: ${playlist[currentTrackIndex].title} ⏭️`);
+            }
+
+            function prevTrack() {
+                currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+                loadTrack(currentTrackIndex);
+                playTrack();
+                if (typeof trackEvent === "function")
+                    trackEvent(`Cambió a canción anterior: ${playlist[currentTrackIndex].title} ⏮️`);
+            }
+
+            function renderPlaylistMenu() {
+                playlistMenu.innerHTML = "";
+                playlist.forEach((track, idx) => {
+                    const item = document.createElement("div");
+                    item.className = `playlist-item ${idx === currentTrackIndex ? "active" : ""}`;
+                    item.innerHTML = `<span>${track.title}</span><span style="opacity: 0.7; font-size: 0.75rem;">${track.artist}</span>`;
+                    item.onclick = () => {
+                        loadTrack(idx);
+                        playTrack();
+                        playlistMenu.classList.remove("active");
+                        if (typeof trackEvent === "function") trackEvent(`Seleccionó la canción: ${track.title} 🎶`);
+                    };
+                    playlistMenu.appendChild(item);
+                });
+            }
+
+            document.getElementById("btn-play").addEventListener("click", togglePlay);
+            document.getElementById("btn-next").addEventListener("click", nextTrack);
+            document.getElementById("btn-prev").addEventListener("click", prevTrack);
+
+            const togglePlaylist = () => playlistMenu.classList.toggle("active");
+            document.getElementById("toggle-playlist-btn").addEventListener("click", togglePlaylist);
+            document.getElementById("track-info-btn").addEventListener("click", togglePlaylist);
+
+            audio.addEventListener("ended", nextTrack);
+
+            // Cargar inicial
+            loadTrack(0);
+
+            // --- CORAZONES AL TOCAR LA PANTALLA ---
+            const heartEmojis = ["💗", "✨", "🪼", "💘"];
+
+            function createHeart(x, y) {
+                const heart = document.createElement("div");
+                heart.className = "click-heart";
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+                const vx = (Math.random() - 0.5) * 80 + "px";
+                const rot = (Math.random() - 0.5) * 60 + "deg";
+
+                heart.style.left = x + "px";
+                heart.style.top = y + "px";
+                heart.style.setProperty("--vx", vx);
+                heart.style.setProperty("--rot", rot);
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 1200);
+            }
+
+            window.addEventListener("click", e => {
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => createHeart(e.clientX, e.clientY), i * 80);
+                }
+            });
+
+            window.addEventListener(
+                "touchstart",
+                e => {
+                    const touch = e.touches[0];
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(() => createHeart(touch.clientX, touch.clientY), i * 80);
+                    }
+                },
+                { passive: true },
+            );
+
+            // --- MANEJO DE TEMAS Y PERSISTENCIA ---
+            function setTheme(themeName) {
+                document.documentElement.setAttribute("data-theme", themeName);
+                localStorage.setItem("selectedTheme", themeName);
+
+                document.querySelectorAll(".theme-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                const activeBtn = Array.from(document.querySelectorAll(".theme-btn")).find(btn =>
+                    btn.getAttribute("onclick").includes(themeName),
+                );
+                if (activeBtn) activeBtn.classList.add("active");
+
+                if (typeof trackEvent === "function") trackEvent(`Cambió tema a: ${themeName} 🎨`);
+            }
+
+            const savedTheme = localStorage.getItem("selectedTheme") || "ocean";
+            setTheme(savedTheme);
+
+            // --- CANVAS DE PARTÍCULAS DINÁMICAS ---
+            const canvas = document.getElementById("canvas-particles");
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + Math.random() * 100;
+                    this.size = Math.random() * 4 + 1.5;
+                    this.speedY = Math.random() * 1.4 + 0.4;
+                    this.opacity = Math.random() * 0.6 + 0.2;
+                }
+                update() {
+                    this.y -= this.speedY;
+                    if (this.y < -10) this.reset();
+                }
+                draw() {
+                    const colorRGB = getComputedStyle(document.documentElement)
+                        .getPropertyValue("--particle-color")
+                        .trim();
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${colorRGB}, ${this.opacity})`;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = `rgb(${colorRGB})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // --- TEXTOS ---
+            const fullLetterText = `Olita mi vida💗, en este momento aun estamos peleados pelo menito, hoy tumplimos 11 mesesitos y es algo que no iba a dejar pasar yaq estamos muy cerca del año💗 y es comooo waos, nunca pense encariñarme tanto con alguien, aunq peleemos mas que nsq:c, mis sintimientos por ti aun siguen igual de lindos que siempre, e incluso hay dias en los que siento que sin ti me moriria, la verdad es algo re monito recordar los primeros dias en los que hablamos, o como era yo antes de conocerte(mucho mas amargado xd), y el hecho de que con solo unos dias de estar con tu ya habia cambiado tanto, anyways, ha pasado ya casi un año de todo eso y te lo ligo desde mi tolasonsito, este año ha sido uno de los mejores de mi vida por no decir el mejor, ya sean dias buenos o malos con solo leer un mensaje tuyo, o escuchar tu voz se me arregla todo, te amo un monton mi princesita mosha💗 ES LE MONO AMARTE Y K ME AMESSS TIPO AHHHHHHHH, se emocionaba xd, anyway, quisiera escribir mas pelo en el code del html ya lleva mutas lineas de txt:ccc, menotito miniña TEEEEEEEEEEEEEEEEEEEE AAAAAAMOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO MUTOOOOOOOOOOOOOOOOOOOOOOOOOOOOO MIMOLLLLLLLLLLLLLLLLLL Y TEE CUMPLAMOSSSSSSSS MUTOOOOOOOOOO MUTOOOOOOOOO MASSSSSSSSSSSSSSSSS DEEEEE ESTOSSSSSSSSSSS 11 MESESSSSSSS MUAKKKKKKKKMUAKKKKKKKKMUAKKKKKKKKKKKKK💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗💗`;
+
+            const historyText = `# 27/07/26 💗 9:11Pm
+Se supone que voy a hacerte una 'Carta' para cuando cumplamos 11 meses, osea en 4 dias, aunq aun estoy medio perdido y no se que hacer, anyway, no se si para ese momento aun estaremos peleados, o si siquiera llegare a enviar el detalle, un hmtl supongo, pero bueno, no se ni para que estoy escribiendo esto, pero queria salir de lo convencional y no solo escribir lo bonito, aunq parece una carta de despedida (no me voy a suicidar xd (aun:>)).
+
+# 27/07/26 💗 11:34Pm
+ Bueno, esto es unas horas despues del mismo dia, ahora mismo son las 11:34pm, a la final se me ocurrio hacer un html para todo, basically voy a hacer varios cuadritos en una misma interfaz que se van a ir desbloqueando en X fechas especiales para nosotros, va a ser como un 'Hub' o algo asi digamos.
+
+# 28/07/26 💗 12:02Am
+Termine de escribir la parte linda de la 'carta' y justo subiste un estado, diomio k hermosa m va a dar diabetes, re kiero escribirte pelo treo te perderia el sentido hacer esta parte de la carta si lo hago:cccc.
+
+# 28/07/26 💗 04:32Am
+Ya termine las bases, aunq sinceramente no me gustaron del todo, las veo muy.. 'simples' por decirlo de alguna forma, pero meno, no se me ocurrio mas nada te poner, pelontito si te palece poco de alguna forma o algo :,c.
+
+# 28/07/26 💗 04:51Am
+Te re extraño :´c, a esta hora pega re fuerte, se que la kgue, bueno la re kgamos pero boe, pedir perdon dañaria el detalle, osea no pero si, tipo esta parte que es como algo mas 'lowkey' que lo otro ps si.
+
+# 28/07/26 💗 05:10AM
+Ahora que lo pienso, tu has de pensar que a mi me esta dando totalmente iwal el hecho de que peleamos y eso :<, ojala no me dejes de aki al 31 ;c. 
+
+# 28/07/26 💗 11:54PM
+Estaba arreglandole unas cosas ahi a eso yyyyy, no me gusto como kedo :,c, pero bueno, despues lo arreglo.
+
+# 30/07/26 💗 04:44PM
+Ia pude poner todo en una pagina, fue un desastre pelo menito, hoy nomas hize eso:C, ya mas tarde te me despierte hago otrasss cositasss, aun no se muyy bien te voy a hacer, probablemente le cambie la interaccion a la cancion, osea que se reproduzca apenas le des a abrir y no cuando ya interactues con una de las 'cartas', tambien quiero decorar mas, cambiar totalmente la interfazz, PELOOOOOO ia me callo, eso no va a ser para mañana, eso es para el otro mes asiqq 0 spoilers:>.
+
+# 30/07/26 💗 11:11PM
+Esta es la ultima nota, decidi como que ponerlas nomas en ocasiones que por X razon no temos hablando, asi pos de alguna forma t enteras de mis 'pensamientos', enfin, a la final quedo bastante bien segunn iooo, ojala y t guste💗💗💗
+`;
+
+            let currentTimer = null;
+
+            function typeWriterEffect(container, delay) {
+                setTimeout(() => {
+                    const textElement = container.querySelector(".tw-text");
+                    const cursorElement = container.querySelector(".cursor");
+                    const targetText = textElement.getAttribute("data-text");
+                    let index = 0;
+
+                    const timer = setInterval(() => {
+                        if (index < targetText.length) {
+                            textElement.textContent += targetText.charAt(index);
+                            index++;
+                        } else {
+                            clearInterval(timer);
+                            setTimeout(() => cursorElement.classList.add("hidden"), 1200);
+                        }
+                    }, 180);
+                }, delay);
+            }
+
+            function startTypeWriter(elementId, cursorId, textToType) {
+                const element = document.getElementById(elementId);
+                const cursor = document.getElementById(cursorId);
+                element.innerHTML = "";
+                cursor.classList.remove("hidden");
+
+                const formattedHTML = formatText(textToType);
+                let index = 0;
+
+                clearInterval(currentTimer);
+
+                const modalContent = element.closest(".modal-content");
+                const quickComplete = () => {
+                    clearInterval(currentTimer);
+                    element.innerHTML = formattedHTML;
+                    cursor.classList.add("hidden");
+                    modalContent.removeEventListener("click", quickComplete);
+                };
+                modalContent.addEventListener("click", quickComplete);
+
+                currentTimer = setInterval(() => {
+                    if (index < formattedHTML.length) {
+                        if (formattedHTML[index] === "<") {
+                            index = formattedHTML.indexOf(">", index) + 1;
+                        } else {
+                            index++;
+                        }
+                        element.innerHTML = formattedHTML.substring(0, index);
+                        modalContent.scrollTop = modalContent.scrollHeight;
+                    } else {
+                        clearInterval(currentTimer);
+                        element.innerHTML = formattedHTML;
+                        setTimeout(() => cursor.classList.add("hidden"), 1500);
+                        modalContent.removeEventListener("click", quickComplete);
+                    }
+                }, 22);
+            }
+
+            function formatText(txt) {
+                return txt.replace(/# (.*?)\n/g, '<span class="note-entry-header">$1</span>');
+            }
+
+            function playMusicWithFade() {
+                audio.volume = 0;
+                playTrack();
+                let vol = 0;
+                const fade = setInterval(() => {
+                    if (vol < 0.35) {
+                        vol += 0.02;
+                        audio.volume = Math.min(vol, 0.35);
+                    } else {
+                        clearInterval(fade);
+                    }
+                }, 100);
+            }
+
+            // --- EVENTOS ---
+            document.getElementById("btn-abrir").addEventListener("click", function () {
+                document.getElementById("blur-overlay").classList.add("hidden");
+                playMusicWithFade();
+                if (typeof trackEvent === "function") trackEvent("Hizo clic en Abrir💗 (11 Meses)");
+
+                setTimeout(() => {
+                    document.getElementById("main-container").classList.add("visible");
+                    const typeContainers = document.querySelectorAll(".tw-container");
+                    typeWriterEffect(typeContainers[0], 500);
+                    typeWriterEffect(typeContainers[1], 1500);
+                }, 400);
+            });
+
+            document.getElementById("btn-settings").addEventListener("click", () => {
+                openModal("modal-settings");
+                if (typeof trackEvent === "function") trackEvent("Abrió el menú de Ajustes ⚙️ (11 Meses)");
+            });
+
+            document.getElementById("card-11").addEventListener("click", function () {
+                openModal("modal-carta");
+                startTypeWriter("letter-content", "letter-cursor", fullLetterText);
+                if (typeof trackEvent === "function") trackEvent("Abrió la carta: 11 MESESITOSSSS JUNTOSSSSSS💗");
+            });
+
+            document.getElementById("card-historia").addEventListener("click", function () {
+                openModal("modal-historia");
+                startTypeWriter("history-content", "history-cursor", historyText);
+                if (typeof trackEvent === "function") trackEvent("Abrió las notas: Detrás del Detalle📝");
+            });
+
+            function openModal(id) {
+                document.getElementById(id).classList.add("active");
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).classList.remove("active");
+                clearInterval(currentTimer);
+            }
+
+            // Slider Navegación
+            const slider = document.getElementById("cards-slider");
+            document.getElementById("btn-left").addEventListener("click", () => {
+                slider.scrollBy({ left: -280, behavior: "smooth" });
+                if (typeof trackEvent === "function") trackEvent("Navegó a la izquierda en el carrusel ◀");
+            });
+            document.getElementById("btn-right").addEventListener("click", () => {
+                slider.scrollBy({ left: 280, behavior: "smooth" });
+                if (typeof trackEvent === "function") trackEvent("Navegó a la derecha en el carrusel ▶");
+            });
+
+            // Tilt 3D
+            document.querySelectorAll(".card").forEach(card => {
+                card.addEventListener("mousemove", e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    card.style.transform = `rotateY(${x / 8}deg) rotateX(${-y / 8}deg) scale(1.04)`;
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.transform = "rotateY(0deg) rotateX(0deg) scale(1)";
+                });
+            });
+        </script>
+    </body>
+</html>
