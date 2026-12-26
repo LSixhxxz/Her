@@ -3,52 +3,118 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Our Space 💖</title>
+        <title>Our Space 💖 — Winter Lobby</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+            rel="stylesheet"
+        />
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
+        <!-- BARRA DE CARGA (SOLO SI TARDA O MIENTRAS ARRANCA) -->
+        <div id="loading-bar" class="loading-bar" aria-hidden="true">
+            <div id="loading-fill" class="loading-fill"></div>
+            <span id="loading-text" class="loading-text">Preparando nieve... 0%</span>
+        </div>
+
+        <!-- ESCENA 3D (THREE.JS) + CAPA DE COPOS 2D -->
+        <canvas id="three-snow" aria-hidden="true"></canvas>
+        <canvas id="flake-canvas" aria-hidden="true"></canvas>
+
+        <!-- GUIRNALDA SUPERIOR -->
+        <ul class="string-lights" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+
         <!-- OVERLAY DE CONTRASEÑA -->
+        <div id="password-overlay" class="password-overlay">
+            <div class="password-card">
+                <span class="badge-pill">🎄 31 Dic Edition</span>
+                <h2>Acceso Privado 🔐</h2>
+                <p class="muted">Clave del lobby</p>
+                <div class="password-input-group">
+                    <input
+                        id="pass-input"
+                        type="password"
+                        class="password-input"
+                        placeholder="••••••"
+                        autocomplete="off"
+                    />
+                    <button id="pass-submit" type="button" class="password-btn">Entrar</button>
+                </div>
+                <span id="pass-error" class="pass-error"></span>
+            </div>
+        </div>
 
         <!-- LOBBY PRINCIPAL -->
-        <main id="main-container" class="main-container visible">
-            <div class="lobby-header">
-                <div class="catalog-title">
-                    <h2>Lobby Principal 🏰</h2>
-                    <p>Selecciona una etapa para comenzar</p>
-                </div>
-
-                <!-- CONTADOR DE TIEMPO -->
+        <main id="main-container" class="main-container">
+            <header class="lobby-header">
+                <p class="eyebrow">❄️ Our Space</p>
+                <h1>Lobby Principal 🏰</h1>
+                <p class="subtitle">Elige una etapa</p>
                 <div id="time-counter" class="time-counter">Calculando tiempo...</div>
-            </div>
+            </header>
 
-            <div class="catalog-grid">
-                <!-- 1 AÑO (NUEVO PROYECTO) -->
-                <a
-                    href="./1year/index.html"
-                    class="catalog-card primary-card nav-link"
-                    onclick="trackEvent('Hizo clic en: Especial 1er Año 👑')"
-                >
-                    <div class="card-badge">¡Nuevo! 🎉</div>
+            <section class="catalog-grid">
+                <a href="./1year/index.html" class="catalog-card nav-link" data-tilt>
+                    <div class="card-badge">Cápsula 👑</div>
                     <div class="card-icon">👑</div>
                     <h3>1 Year</h3>
                     <p>Especial 1er Año</p>
                 </a>
 
-                <!-- 11 MESES -->
-                <a
-                    href="./11m/index.html"
-                    class="catalog-card nav-link"
-                    onclick="trackEvent('Hizo clic en: Edición 11 Meses 💗')"
-                >
+                <a href="./11m/index.html" class="catalog-card nav-link" data-tilt>
                     <div class="card-icon">💗</div>
                     <h3>11 Meses</h3>
                     <p>Edición 11 Meses</p>
                 </a>
-            </div>
+
+                <a href="./31dic/index.html" class="catalog-card xmas-card nav-link" data-tilt>
+                    <div class="card-badge xmas-badge">¡Nuevo! 🎄</div>
+                    <div class="card-icon">🎄</div>
+                    <h3>31 Diciembre</h3>
+                    <p>Cierre de Año</p>
+                </a>
+            </section>
+
+            <!-- ESCENA SVG: ÁRBOL CON LUCES + MUÑECO INTERACTIVO -->
+            <footer class="winter-stage">
+                <div class="snow-bank"></div>
+
+                <svg class="pine-tree" viewBox="0 0 180 210" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#22c55e" />
+                            <stop offset="100%" stop-color="#064e3b" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="76" y="172" width="28" height="30" rx="4" fill="#5c3a21" />
+                    <polygon points="90,14 34,92 146,92" fill="url(#pineGrad)" />
+                    <polygon points="90,56 22,138 158,138" fill="url(#pineGrad)" />
+                    <polygon points="90,102 12,180 168,180" fill="url(#pineGrad)" />
+                    <polygon points="90,4 96,18 112,18 99,27 104,42 90,33 76,42 81,27 68,18 84,18" fill="#facc15" />
+                    <circle class="bulb b1" cx="72" cy="82" r="5" />
+                    <circle class="bulb b2" cx="112" cy="76" r="5" />
+                    <circle class="bulb b3" cx="55" cy="128" r="5.5" />
+                    <circle class="bulb b4" cx="96" cy="118" r="5" />
+                    <circle class="bulb b5" cx="132" cy="130" r="5.5" />
+                    <circle class="bulb b1" cx="42" cy="168" r="6" />
+                    <circle class="bulb b3" cx="88" cy="162" r="6" />
+                    <circle class="bulb b2" cx="138" cy="168" r="6" />
+                </svg>
+
+                <button id="snowman-btn" type="button" class="snowman-actor" title="Toca al muñeco">
+                    <span class="snowman-body">⛄</span>
+                    <span id="snowman-bubble" class="snowman-bubble">¡Feliz cierre de año! ❄️</span>
+                </button>
+            </footer>
         </main>
 
+        <script src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
         <script src="scripts.js"></script>
-
-        <script src="Logger.js"></script>
     </body>
 </html>
