@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>31 de Diciembre</title>
+
+  <!-- Tipografía editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Capas de atmósfera -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-lamp" aria-hidden="true"></div>
+
+  <!-- Audio ambiental (reemplazá la ruta src por tu archivo real) -->
+  <audio id="ambient-audio" loop preload="none">
+    <source src="audio/tu-cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Reproductor minimalista -->
+  <button id="audio-toggle" class="audio-btn" type="button" aria-label="Reproducir audio ambiental" aria-pressed="false">
+    <span class="audio-waves" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="audio-label">Audio</span>
+  </button>
+
+  <!-- Pantalla de entrada: sobre lacrado -->
+  <section id="envelope-stage" class="envelope-stage" aria-label="Sobre de entrada">
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-preview"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+
+        <!-- Sello dorado -->
+        <button id="wax-seal" class="wax-seal" type="button" aria-label="Romper sello y abrir carta">
+          <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="url(#goldSeal)" />
+            <circle cx="40" cy="40" r="27" fill="none" stroke="rgba(255,248,225,0.45)" stroke-width="1" />
+            <text x="40" y="45" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" fill="#2c1d06" letter-spacing="2">31</text>
+            <defs>
+              <radialGradient id="goldSeal" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f3d893" />
+                <stop offset="55%" stop-color="#c99c47" />
+                <stop offset="100%" stop-color="#7c5618" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </button>
+      </div>
+      <p class="envelope-hint">Tocá el sello para abrir</p>
+    </div>
+  </section>
+
+  <!-- Carta principal -->
+  <main id="letter-stage" class="letter-stage" aria-hidden="true">
+    <article class="letter-paper">
+      <header class="letter-header reveal-item">
+        <p class="letter-date">31 de diciembre</p>
+        <h1 class="letter-title">Antes de que empiece el próximo año</h1>
+      </header>
+
+      <div class="letter-body">
+        <p class="reveal-item">
+          Hola mi niña, hoy es 31 de diciembre, y como si el tiempo nos tuviera una sorpresa más, cumplimos otro mes de estar juntos.
+        </p>
+
+        <p class="reveal-item">
+          Este año fue el más feliz de mi vida sin duda alguna; aunque hayamos tenido momentos malos, fueron más los buenos, bonitos y felices.
+        </p>
+
+        <p class="reveal-item">
+          Me siento un hombre muy afortunado de poder estar junto a ti, amor, por cómo me haces sentir paz incluso cuando el mundo afuera va a mil.
+        </p>
+
+        <p class="reveal-item">
+         Espero que tú también sientas esto o algo parecido, y que estés feliz de estar junto a mí, porque cerrar el año contigo es lo mejor que me pasó.
+      </div>
+
+      <!-- Firma animada SVG trazo por trazo -->
+      <footer class="letter-footer">
+        <div class="signature-wrap" aria-label="Firma">
+          <svg id="signature-svg" viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              class="sig-path"
+              d="M24 62 C38 22, 62 18, 56 54 C52 72, 74 68, 92 46 C104 32, 118 34, 114 54 C112 66, 130 62, 148 44 C156 36, 166 56, 178 48 C192 38, 206 34, 214 52 C222 68, 246 42, 268 46 C282 48, 294 40, 304 34"
+              stroke="#d9b976"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <button id="close-year-btn" class="close-year-btn" type="button">
+          Cerrar el año
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Cierre final -->
+  <div id="closing-stage" class="closing-stage" aria-hidden="true">
+    <p class="closing-message">Te amo 💗</p>
+  </div>
+  
+  <!-- Librerías CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>
